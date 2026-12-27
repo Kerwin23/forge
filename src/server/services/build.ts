@@ -95,18 +95,19 @@ export function createBuildService(
     const generating = !project.offline && !recorded
     if (generating && inFlight + size > limits.parallel)
       throw new ProjectConflict('模型服务忙，请稍后重试')
-    // Reserve the whole round before either lane can start.
-    if (!store.reserveQuota(owner, size, limits))
-      throw new ProjectConflict(
-        size === 2
-          ? '剩余额度不足两次，无法开始赛马'
-          : '今日构建额度已用完，已有项目仍可打开',
-      )
-
-    const signal = AbortSignal.any([disconnect, AbortSignal.timeout(120000)])
+    // Claim the local slots before the first database await.
     building.add(owner)
     if (generating) inFlight += size
     try {
+      if (disconnect.aborted) return
+      if (!(await store.reserveQuota(owner, size, limits)))
+        throw new ProjectConflict(
+          size === 2
+            ? '剩余额度不足两次，无法开始赛马'
+            : '今日构建额度已用完，已有项目仍可打开',
+        )
+      if (disconnect.aborted) return
+      const signal = AbortSignal.any([disconnect, AbortSignal.timeout(120000)])
       const results = await Promise.all(
         lanes.map((lane, index) =>
           generateCandidate(

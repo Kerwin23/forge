@@ -32,7 +32,7 @@ function validateBuild(request: BuildRequest) {
 function newProject(request: BuildRequest): Project {
   return {
     id: randomUUID(),
-    title: request.prompt.slice(0, 32),
+    title: Array.from(request.prompt).slice(0, 32).join(''),
     offline: !!request.offline,
     replay: !!request.replay,
     stable: '',
@@ -57,7 +57,12 @@ export function registerProjects(
       maxAge: 31536000,
     })
 
-    return { ...options, ...models.status(req), items: store.list(uid) }
+    return {
+      ...options,
+      ...models.status(req),
+      storage: store.storage,
+      items: await store.list(uid),
+    }
   })
 
   api.post<{ Body: ProjectCommand }>('/api', async (req, res) => {
@@ -78,12 +83,13 @@ export function registerProjects(
     )
       throw new ProjectConflict('构建编号无效')
     if (request.action === 'recover') {
-      const found = request.buildId && store.recover(uid, request.buildId)
+      const found =
+        request.buildId && (await store.recover(uid, request.buildId))
       if (!found) throw new ProjectConflict('未找到已保存的构建')
       return found
     }
     if (request.action === 'build') validateBuild(request)
-    const saved = request.id ? store.load(uid, request.id) : undefined
+    const saved = request.id ? await store.load(uid, request.id) : undefined
     const project =
       saved?.project ??
       (request.action === 'build' && !request.id
@@ -108,6 +114,7 @@ export function registerProjects(
         break
       case 'build': {
         const stop = new AbortController()
+        if (res.raw.destroyed) return
         res.raw.once('close', () => stop.abort())
         const engine =
           project.offline || project.replay
@@ -120,7 +127,7 @@ export function registerProjects(
       default:
         throw new ProjectConflict('请求格式有误')
     }
-    if (!store.save(uid, project, saved?.snapshot))
+    if (!(await store.save(uid, project, saved?.snapshot)))
       throw new ProjectConflict('项目已变更，请刷新重试')
     return project
   })

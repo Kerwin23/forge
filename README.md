@@ -23,6 +23,14 @@ npm start
 
 请在同一浏览器和地址下继续使用。清除站点数据或结束无痕会话可能导致项目或预览数据无法找回。下载的 HTML 不包含预览中录入的数据。
 
+## 保存项目
+
+默认使用本机 SQLite，文件为 `data/forge.sqlite`。可通过 `DATA_DIR` 指定数据目录。
+
+部署到临时文件系统时，请在服务端设置 `DATABASE_URL` 为 PostgreSQL 连接串并重启。使用 Neon 时可直接复制 Connect 中的连接串，保留 TLS 参数。首次启动会自动建表，账号需有建表权限。配置错误时服务会停止启动。切换数据库不会迁移已有记录。
+
+项目、对话、源码版本、验收记录和每日额度保存在所选数据库中。应用预览中录入的数据仍保存在当前浏览器。
+
 ## 启用模型生成
 
 **个人使用**　通过 HTTPS 或本机打开 Forge，点右上角「配置模型」，选择服务商、确认模型 ID，输入标准 API 密钥并保存。个人配置优先于站点模型，刷新后仍可用。密钥会发送至本站服务端，仅在内存中保留两小时，重启服务后失效。请仅在可信站点使用，可随时移除。离线示例仍使用模板，请回首页新建模型项目。
@@ -49,4 +57,4 @@ docker build -t forge .
 docker run --rm -p 127.0.0.1:4173:4173 -v forge-data:/data forge
 ```
 
-如需启用模型，请在镜像名 `forge` 前加上 `-e FORGE_ENABLE -e FORGE_URL -e FORGE_MODEL -e FORGE_KEY`，从宿主机传入已设置的环境变量。
+如需启用模型，请在镜像名 `forge` 前加上 `-e FORGE_ENABLE -e FORGE_URL -e FORGE_MODEL -e FORGE_KEY`，从宿主机传入已设置的环境变量。使用 PostgreSQL 时加上 `-e DATABASE_URL`。

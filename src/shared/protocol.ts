@@ -3,6 +3,7 @@ import type { ModelStatus } from './models.ts'
 
 export type ProjectList = ModelStatus & {
   items: Pick<Project, 'id' | 'title'>[]
+  storage?: 'sqlite' | 'postgresql'
   review: boolean
   replayPrompts?: Record<Replay, string>
   testMode?: '本地回放' | '接口测试'
