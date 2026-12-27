@@ -1,0 +1,232 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    14px/1.55 Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    sans-serif;
+  color: #22232e;
+  background: #f8f9fc;
+}
+body:has(main) {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 46% 45% at 36% 36%, #eeeaff, transparent),
+    radial-gradient(ellipse 45% 47% at 70% 34%, #e2f4ff, transparent), #fafafd;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+.bar,
+header,
+.choices,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.16s;
+}
+button:hover {
+  background: #eceef6;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+header {
+  height: 66px;
+  padding: 0 3%;
+}
+.title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #7c7c89;
+}
+.logo {
+  font-weight: 750;
+  letter-spacing: -1px;
+  font-size: 23px;
+  gap: 10px;
+}
+.logo i,
+.go {
+  display: grid;
+  place-items: center;
+  background: #282839;
+  color: white;
+  border-radius: 11px;
+}
+.logo i {
+  width: 33px;
+  height: 33px;
+}
+.logo svg,
+.go svg {
+  width: 21px;
+  height: 21px;
+}
+.grow {
+  flex: 1;
+}
+small {
+  white-space: nowrap;
+  color: #646675;
+  font-size: 13px;
+}
+small b {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #db9342;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+.green {
+  background: #199572;
+}
+main {
+  width: min(740px, 92%);
+  margin: 13vh auto 0;
+  text-align: center;
+  padding-bottom: 60px;
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 650;
+  color: #6656c8;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  letter-spacing: -2px;
+  margin: 12px 0 0;
+}
+h1 span {
+  background: linear-gradient(110deg, #6755de, #4084d7);
+  background-clip: text;
+  color: transparent;
+}
+p {
+  color: #787888;
+}
+main > p {
+  margin: 8px 0 34px;
+  font-size: 16px;
+}
+.composer {
+  padding: 14px;
+  border: 1px solid #dddfea;
+  background: white;
+  box-shadow: 0 10px 32px #4033890b;
+  border-radius: 20px;
+  text-align: left;
+}
+.composer:focus-within {
+  border-color: #a79af2;
+  box-shadow:
+    0 0 0 4px #846dea12,
+    0 12px 36px #4233890f;
+}
+textarea {
+  resize: none;
+  width: 100%;
+  outline: none;
+  border: none;
+  padding: 8px 10px;
+  height: 100px;
+  font-size: 16px;
+  background: transparent;
+}
+::placeholder {
+  color: #9898a8;
+}
+.bar {
+  font-size: 13px;
+  color: #686878;
+}
+.active,
+.suggest {
+  background: #efedff;
+  color: #604dd0;
+  font-weight: 550;
+}
+.go {
+  background: #6955da;
+  display: flex;
+  min-height: 40px;
+}
+.go:hover {
+  background: #5040bc;
+}
+.choices {
+  justify-content: center;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.choices button,
+.actions button {
+  border: 1px solid #e2e2ec;
+  background-color: #ffffffab;
+  font-size: 13px;
+  color: #57576a;
+  border-radius: 22px;
+}
+.choices button:hover,
+.actions button:hover {
+  border-color: #aca3e3;
+  color: #6752cc;
+}
+article {
+  text-align: left;
+  margin-top: 64px;
+}
+h3 {
+  font-size: 15px;
+}
+article button {
+  width: 100%;
+  border-bottom: 1px solid #ebeaf3;
+  text-align: left;
+  color: #58586d;
+  overflow-wrap: anywhere;
+  padding: 15px;
+}
+.plan {
+  color: #666579;
+  padding: 8px;
+  font-size: 13px;
+}
+.plan input {
+  width: 100%;
+  display: block;
+  border: 1px solid #e1e2ee;
+  border-radius: 8px;
+  padding: 8px;
+  margin: 5px 0;
+}
+.error {
+  color: #b03e38;
+}
+.progress {
+  color: #6851d3;
+}

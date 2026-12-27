@@ -1,0 +1,54 @@
+.showcase,
+.replay-info {
+  background: #ffffffd9;
+  border: 1px solid #e2e3ee;
+  border-radius: 18px;
+  text-align: left;
+  padding: 19px 20px;
+  box-shadow: 0 6px 24px #31256707;
+}
+.showcase {
+  margin: 38px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.showcase div {
+  flex: 1;
+  min-width: 245px;
+}
+.showcase button,
+.replay-info button {
+  font-size: 13px;
+}
+.showcase p,
+.replay-info p {
+  font-size: 12px;
+  margin: 4px 0;
+  color: #747488;
+}
+.replay-info .go {
+  margin: 14px 0;
+  width: 100%;
+  justify-content: center;
+}
+.replay-info p {
+  line-height: 1.8;
+}
+@media (max-width: 760px) {
+  .showcase {
+    margin-top: 20px;
+  }
+  .showcase div {
+    flex-basis: 100%;
+  }
+  .showcase button {
+    padding: 7px 9px;
+  }
+}
+.local-note {
+  font-size: 12px;
+  margin: 10px 6px 0;
+  color: #77798c;
+}

@@ -1,0 +1,150 @@
+.workspace {
+  display: grid;
+  grid-template-columns: clamp(350px, 32%, 490px) minmax(0, 1fr);
+  height: calc(100dvh - 66px);
+  gap: 16px;
+  padding: 0 18px 18px;
+}
+aside,
+.canvas {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.canvas {
+  background: white;
+  border: 1px solid #e3e4ec;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.canvas .bar {
+  padding: 9px;
+  border-bottom: 1px solid #eee;
+}
+.preview,
+pre,
+.chat {
+  min-height: 0;
+  flex: 1;
+}
+iframe {
+  border: none;
+  width: 100%;
+  height: 100%;
+}
+pre {
+  margin: 0;
+  overflow: auto;
+  background: #202232;
+  color: #e3dcff;
+  padding: 20px;
+}
+.chat {
+  overflow: auto;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+.bubble {
+  padding: 14px 17px;
+  border-radius: 16px 16px 3px 16px;
+  background: #ebe9fd;
+  margin: 15px 0 20px 9%;
+  white-space: pre-wrap;
+}
+details {
+  background: white;
+  border: 1px solid #e4e5eb;
+  border-radius: 13px;
+  padding: 12px;
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+.check {
+  border-top: 1px solid #eee;
+  padding: 10px 0 0;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.check div {
+  font-size: 12px;
+  color: #727585;
+  margin-top: 4px;
+}
+em {
+  float: right;
+  font: inherit;
+  color: #a76a10;
+}
+.通过 {
+  color: #168564;
+}
+.失败 {
+  color: #c24343;
+}
+.actions {
+  flex-wrap: wrap;
+}
+.suggest {
+  align-self: flex-start;
+  margin: 10px 0;
+  font-size: 13px;
+}
+aside textarea {
+  height: 68px;
+  font-size: 14px;
+}
+aside .composer {
+  padding: 9px;
+}
+.canvas p {
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .workspace {
+    display: flex;
+    flex-direction: column-reverse;
+    height: auto;
+    padding: 8px;
+  }
+  .canvas {
+    height: 54vh;
+  }
+  .chat {
+    max-height: 38vh;
+    flex: auto;
+  }
+  .bar {
+    gap: 2px;
+    font-size: 12px;
+  }
+  .bar button {
+    padding: 8px;
+  }
+  main {
+    margin-top: 9vh;
+  }
+  .choices {
+    gap: 4px;
+  }
+  .choices button {
+    padding: 7px;
+  }
+  .logo {
+    padding: 4px;
+  }
+  .title {
+    font-size: 12px;
+  }
+}
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #9988fa;
+  outline-offset: 2px;
+}
+button:disabled {
+  cursor: not-allowed;
+}

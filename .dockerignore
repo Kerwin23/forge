@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!index.html
+!src/**/*.ts
+!src/**/*.tsx
+!src/**/*.css
+!src/client/preview/bridge.js
+**/tests/**
+**/__tests__/**
+**/*.test.*
+**/*.spec.*
