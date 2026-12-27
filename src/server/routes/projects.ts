@@ -10,9 +10,8 @@ import type { ProjectStore } from '../db/projects.ts'
 import { applyReport, confirmRun } from '../services/acceptance.ts'
 import type { BuildService } from '../services/build.ts'
 import { ProjectConflict } from '../services/conflict.ts'
-
-const uuid =
-  /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/
+import type { registerModels } from './models.ts'
+import { requireVisitor, uuid, visitor } from './visitor.ts'
 
 function validateBuild(request: BuildRequest) {
   const { prompt, manual, race, offline, replay } = request
@@ -45,11 +44,11 @@ export function registerProjects(
   api: FastifyInstance,
   store: ProjectStore,
   build: BuildService,
-  options: Omit<ProjectList, 'items'>,
+  models: ReturnType<typeof registerModels>,
+  options: Pick<ProjectList, 'review' | 'testMode' | 'replayPrompts'>,
 ) {
-  const owner = (v?: string) => (v && uuid.test(v) ? v : '')
   api.get('/api/projects', async (req, res) => {
-    const uid = owner(req.cookies.forge) || randomUUID()
+    const uid = visitor(req) || randomUUID()
     res.setCookie('forge', uid, {
       httpOnly: true,
       path: '/',
@@ -58,13 +57,11 @@ export function registerProjects(
       maxAge: 31536000,
     })
 
-    return { ...options, items: store.list(uid) }
+    return { ...options, ...models.status(req), items: store.list(uid) }
   })
 
   api.post<{ Body: ProjectCommand }>('/api', async (req, res) => {
-    const uid = owner(req.cookies.forge)
-    if (!uid || req.headers['x-forge'] !== '1')
-      throw new ProjectConflict('请刷新页面启用 Cookie')
+    const uid = requireVisitor(req)
     const request = req.body
     if (!request || typeof request !== 'object')
       throw new ProjectConflict('请求格式有误')
@@ -112,7 +109,11 @@ export function registerProjects(
       case 'build': {
         const stop = new AbortController()
         res.raw.once('close', () => stop.abort())
-        await build(uid, project, request, stop.signal)
+        const engine =
+          project.offline || project.replay
+            ? undefined
+            : models.resolve(req, request.modelVersion)
+        await build(uid, project, request, stop.signal, engine)
         if (stop.signal.aborted) return
         break
       }

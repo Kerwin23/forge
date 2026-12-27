@@ -1,8 +1,8 @@
 import type { Check, Project, Replay } from './domain.ts'
+import type { ModelStatus } from './models.ts'
 
-export type ProjectList = {
+export type ProjectList = ModelStatus & {
   items: Pick<Project, 'id' | 'title'>[]
-  online: boolean
   review: boolean
   replayPrompts?: Record<Replay, string>
   testMode?: '本地回放' | '接口测试'
@@ -10,6 +10,7 @@ export type ProjectList = {
 export type BuildRequest = {
   action: 'build'
   id?: string
+  modelVersion?: string
   buildId?: string
   base: string
   prompt: string

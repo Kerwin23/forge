@@ -7,6 +7,7 @@ import {
   type Replay,
 } from '../../shared/domain.ts'
 import type { ProjectList } from '../../shared/protocol.ts'
+import type { ModelStatus } from '../../shared/models.ts'
 import {
   adoptRun,
   listProjects,
@@ -27,9 +28,11 @@ export function useWorkbench() {
   const [catalog, setCatalog] = useState<ProjectList>({
     items: [],
     online: false,
+    shared: false,
     review: false,
   })
   const [ready, setReady] = useState(false)
+  const [modelOpen, setModelOpen] = useState(false)
   const [project, setProject] = useState<Project>()
   const [exampleMode, setExampleMode] = useState(false)
   const [draft, setDraft] = useState(emptyDraft)
@@ -41,6 +44,13 @@ export function useWorkbench() {
   const [canStop, setCanStop] = useState(false)
   const locked = useProjectLock(project?.id, warn)
   const offline = project?.offline ?? exampleMode
+
+  function applyModel(next: ModelStatus) {
+    setCatalog((current) => ({ ...current, ...next, personal: next.personal }))
+    if (!project && next.online) setExampleMode(false)
+    warn('')
+    setModelOpen(false)
+  }
 
   function updateDraft(patch: Partial<Draft>) {
     setDraft((current) => ({ ...current, ...patch }))
@@ -150,12 +160,21 @@ export function useWorkbench() {
     )
       return
     if (!navigator.locks) return warn(lockError)
+    if (
+      !offline &&
+      !replay &&
+      !catalog.online &&
+      !catalog.review &&
+      !catalog.testMode
+    )
+      return setModelOpen(true)
     const recording =
       replay && catalog.replayPrompts
         ? { key: replay, prompt: catalog.replayPrompts[replay] }
         : undefined
     if (replay && !recording) return warn('未找到回放数据，请刷新页面')
     const request = buildRequest(draft, project, offline, recording)
+    if (!offline && !replay) request.modelVersion = catalog.personal?.version
     if (
       !replay &&
       /清空|重置数据/.test(request.prompt) &&
@@ -209,6 +228,9 @@ export function useWorkbench() {
 
   return {
     catalog,
+    modelOpen,
+    setModelOpen,
+    applyModel,
     project,
     offline,
     ready,

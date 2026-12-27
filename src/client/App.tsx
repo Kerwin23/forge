@@ -1,4 +1,5 @@
-import { Layers } from 'lucide-react'
+import { Layers, Settings2 } from 'lucide-react'
+import { ModelSettings } from './components/ModelSettings.tsx'
 import { useWorkbench } from './hooks/useWorkbench.ts'
 import { WorkspacePage } from './pages/WorkspacePage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
@@ -6,7 +7,7 @@ import { HomePage } from './pages/HomePage.tsx'
 export function App() {
   const workbench = useWorkbench()
   const { project, busy, home, offline, catalog } = workbench
-  const { online, review, testMode } = catalog
+  const { online, review, testMode, personal } = catalog
   return (
     <>
       <header>
@@ -18,20 +19,35 @@ export function App() {
         </button>
         {project && <span className="title">/　{project.title}</span>}
         <span className="grow" />
-        <small>
-          <b className={online && !offline ? 'green' : ''} />{' '}
-          {testMode ??
-            (project?.replay
-              ? '实测回放'
-              : offline
+        {testMode || review ? (
+          <small>
+            {testMode ??
+              (project?.replay
+                ? '实测回放'
+                : offline
+                  ? '离线示例'
+                  : '本地验收')}
+          </small>
+        ) : (
+          <button
+            className="model-button"
+            disabled={!!busy || !workbench.ready}
+            onClick={() => workbench.setModelOpen(true)}
+            aria-label="配置模型"
+            aria-haspopup="dialog"
+            title="配置模型"
+          >
+            <small>
+              <b className={online && !offline ? 'green' : ''} />
+              {offline
                 ? '离线示例'
-                : online
-                  ? '模型已配置'
-                  : review
-                    ? '本地验收'
-                    : '模型未连接')}
-        </small>
+                : (personal?.model ?? (online ? '站点模型' : '配置模型'))}
+            </small>
+            <Settings2 />
+          </button>
+        )}
       </header>
+      {workbench.modelOpen && <ModelSettings workbench={workbench} />}
 
       {project ? (
         <WorkspacePage project={project} workbench={workbench} />

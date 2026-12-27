@@ -8,6 +8,7 @@ import type { ProjectList } from '../shared/protocol.ts'
 import type { AgentEngine } from './agents/engine.ts'
 import { openProjectStore } from './db/projects.ts'
 import { registerProjects } from './routes/projects.ts'
+import { registerModels } from './routes/models.ts'
 import { createBuildService, readBuildLimits } from './services/build.ts'
 import { ProjectConflict } from './services/conflict.ts'
 
@@ -55,9 +56,9 @@ export function app(
   registerProjects(
     api,
     store,
-    createBuildService(store, limits, engine, recording),
+    createBuildService(store, limits, recording),
+    registerModels(api, engine, !!testMode || !!recording),
     {
-      online: !!engine,
       review: !!recording,
       replayPrompts: recording?.prompts,
       testMode,

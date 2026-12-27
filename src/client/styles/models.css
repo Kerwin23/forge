@@ -1,0 +1,121 @@
+.model-button {
+  flex: none;
+  background: #ffffffbd;
+  border: 1px solid #e3e3ef;
+  color: #645d85;
+  border-radius: 20px;
+  gap: 10px;
+}
+.model-button small {
+  max-width: min(38vw, 216px);
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.model-button b {
+  margin-right: 8px;
+}
+.model-dialog {
+  width: min(448px, 94vw);
+  max-height: 92dvh;
+  padding: clamp(18px, 4vw, 26px);
+  border: 1px solid #e1e0ee;
+  border-radius: 20px;
+  color: #242337;
+  box-shadow: 0 25px 90px #29245529;
+}
+.model-dialog::backdrop {
+  background: #1f1c3c4d;
+  backdrop-filter: blur(4px);
+}
+.model-heading,
+.model-buttons,
+.model-privacy {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.model-heading h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.model-heading > svg {
+  color: #6955da;
+  width: 22px;
+  height: 22px;
+}
+.model-heading button {
+  color: #797990;
+  padding: 7px;
+}
+.model-current {
+  color: #66667d;
+  font-size: 13px;
+  margin: 8px 0 4px;
+  overflow-wrap: anywhere;
+}
+.model-current span {
+  display: block;
+}
+.model-dialog fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.model-dialog label {
+  display: block;
+  margin-top: 15px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.model-dialog input,
+.model-dialog select {
+  display: block;
+  width: 100%;
+  line-height: 1.5;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 6px;
+  background: #fff;
+  color: inherit;
+  border-radius: 9px;
+  border: 1px solid #dadbe8;
+  padding: 9px 11px;
+  height: 42px;
+}
+.model-dialog :is(select, input):focus {
+  outline: 3px solid #ede9ff;
+  border-color: #9587e4;
+}
+.model-url {
+  font-size: 12px;
+  color: #747488;
+  margin: 5px 2px;
+  overflow-wrap: anywhere;
+}
+.model-privacy {
+  background: #f6f5fc;
+  border-radius: 10px;
+  padding: 12px;
+  color: #625c7a;
+  align-items: flex-start;
+  line-height: 1.7;
+  font-size: 12px;
+  margin: 16px 0;
+}
+.model-privacy svg {
+  margin-top: 2px;
+  color: #6856c9;
+}
+.model-buttons {
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.model-buttons button:not(.go) {
+  color: #af403b;
+  padding-inline: 4px;
+}
+.model-buttons .go {
+  padding-inline: 18px;
+}

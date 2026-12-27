@@ -155,21 +155,24 @@ export function Composer({ workbench }: { workbench: ComposerProps }) {
               </button>
             )}
           </div>
-          {!online && !offline && !project && (
+          {!online && !offline && !testMode && (
             <div className="local-note">
               {review
                 ? '当前可体验下方实测回放或离线示例。'
-                : '请从下方选择离线示例。'}
-              自由生成需要配置模型。
+                : project
+                  ? '在右上角配置模型后即可继续修改。'
+                  : '点击右上角配置模型，或直接体验下方离线示例。'}
             </div>
           )}
           {race && (
             <div className="race-hint">
-              {offline || !online
+              {offline
                 ? '离线双方案 · 不调用模型'
-                : testMode === '本地回放'
-                  ? '回放两份产物'
-                  : '并行生成两个方案 · 使用两次额度'}
+                : !online
+                  ? '配置模型后可并行生成两个方案 · 使用两次额度'
+                  : testMode === '本地回放'
+                    ? '回放两份产物'
+                    : '并行生成两个方案 · 使用两次额度'}
               ，选择后才生效。
             </div>
           )}

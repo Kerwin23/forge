@@ -2,6 +2,7 @@ import { Agent } from '@earendil-works/pi-agent-core'
 import { streamSimple } from '@earendil-works/pi-ai/api/openai-completions'
 import { DEEPSEEK_MODELS } from '@earendil-works/pi-ai/providers/deepseek.models'
 import { KIMI_CODING_MODELS } from '@earendil-works/pi-ai/providers/kimi-coding.models'
+import { MOONSHOTAI_CN_MODELS } from '@earendil-works/pi-ai/providers/moonshotai-cn.models'
 import { instructions, type AgentEngine } from './engine.ts'
 
 export function adapter(
@@ -29,11 +30,15 @@ export function adapter(
     throw Error('模型地址须为 HTTPS 或本机回环地址，不能包含凭据、查询串或片段')
   const kimi = KIMI_CODING_MODELS['kimi-for-coding']
   const coding = baseUrl === kimi.baseUrl && id === kimi.id
-  const flash = DEEPSEEK_MODELS['deepseek-flash']
-  const deepseek =
-    (baseUrl === flash.baseUrl || baseUrl === flash.baseUrl + '/v1') &&
-    id === flash.id
-  const zhipu = endpoint.hostname === 'open.bigmodel.cn'
+  const preset = [
+    ...Object.values(DEEPSEEK_MODELS),
+    ...Object.values(MOONSHOTAI_CN_MODELS),
+  ].find(
+    (model) =>
+      model.id === id &&
+      (baseUrl === model.baseUrl ||
+        (model.provider === 'deepseek' && baseUrl === model.baseUrl + '/v1')),
+  )
   return {
     async generate(prompt, signal) {
       signal.throwIfAborted()
@@ -46,8 +51,8 @@ export function adapter(
           tools: [],
           model: coding
             ? kimi
-            : deepseek
-              ? { ...flash, baseUrl }
+            : preset
+              ? { ...preset, baseUrl }
               : {
                   api: 'openai-completions',
                   id,
@@ -58,6 +63,10 @@ export function adapter(
                   reasoning: false,
                   contextWindow: 65536,
                   maxTokens: 10000,
+                  compat:
+                    endpoint.hostname === 'open.bigmodel.cn'
+                      ? { maxTokensField: 'max_tokens', supportsStore: false }
+                      : undefined,
                   cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
                 },
         },
@@ -70,18 +79,6 @@ export function adapter(
               ...options,
               apiKey,
               reasoning: coding ? 'low' : options?.reasoning,
-              onPayload:
-                zhipu && id === 'glm-5.4'
-                  ? (body) => {
-                      const payload = { ...(body as Record<string, unknown>) }
-                      delete payload.max_completion_tokens
-                      delete payload.store
-                      return {
-                        ...payload,
-                        max_tokens: 10000,
-                      }
-                    }
-                  : options?.onPayload,
               maxRetries: 0,
               maxTokens: 10000,
               fetch: async (url, opts) => {

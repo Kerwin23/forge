@@ -1,4 +1,5 @@
 import type { Project } from '../shared/domain.ts'
+import type { ModelStatus } from '../shared/models.ts'
 import type {
   ProjectCommand,
   ProjectList,
@@ -8,6 +9,28 @@ import type {
 export async function listProjects(): Promise<ProjectList> {
   const response = await fetch('/api/projects')
   if (!response.ok) throw Error('无法获取项目列表，请刷新重试')
+  return response.json()
+}
+
+export async function saveModel(
+  version: string | undefined,
+  settings?: { provider: string; model: string; key: string },
+): Promise<ModelStatus> {
+  const response = await fetch('/api/model', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Forge': '1' },
+    body: JSON.stringify({
+      action: settings ? 'set' : 'remove',
+      version,
+      ...settings,
+    }),
+    redirect: 'error',
+    signal: AbortSignal.timeout(15000),
+  })
+  if (!response.ok) {
+    if (response.status === 409) throw Error((await response.json()).error)
+    throw Error('模型配置失败，请刷新后重试')
+  }
   return response.json()
 }
 

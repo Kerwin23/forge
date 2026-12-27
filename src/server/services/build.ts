@@ -30,7 +30,6 @@ export function readBuildLimits() {
 export function createBuildService(
   store: Pick<ProjectStore, 'reserveQuota'>,
   limits: ReturnType<typeof readBuildLimits>,
-  engine?: AgentEngine,
   recording?: Recording,
 ) {
   let inFlight = 0
@@ -41,6 +40,7 @@ export function createBuildService(
     project: Project,
     request: BuildRequest,
     disconnect: AbortSignal,
+    engine?: AgentEngine,
   ) {
     const { id, base, buildId, prompt, manual, offline, replay, race } = request
     const history = rounds(project)
@@ -81,7 +81,7 @@ export function createBuildService(
         '离线示例仅支持新建待办、计算器，或给待办增加「仅看未完成」。自由修改需连接模型',
       )
     if (!project.offline && !engine && !recorded)
-      throw new ProjectConflict('未启用模型，请选择离线示例')
+      throw new ProjectConflict('请在右上角配置模型，或选择离线示例')
     const lanes: (Lane | undefined)[] = race ? ['A', 'B'] : [undefined]
     const size = lanes.length
     if (
