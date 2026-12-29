@@ -49,13 +49,18 @@ export function createBuildService(
       throw new ProjectConflict('构建模式与项目不一致，请刷新')
     if (history.length >= 30) throw new ProjectConflict('已达项目版本上限')
     const old = project.runs.find((r) => r.id === base)
+    // Older game runs were stored as "other", sometimes after a repair prompt.
+    const initial = project.runs[0]?.prompt ?? prompt
+    const game = /(?:^|\D)2048(?!\d|px|[kmg]b)/i.test(initial)
     const kind =
-      old?.kind ||
-      (/待办|清单|todo/i.test(prompt)
-        ? 'todo'
-        : /计算器/.test(prompt)
-          ? 'calc'
-          : 'other')
+      game && (!old || old.kind === 'other')
+        ? '2048'
+        : old?.kind ||
+          (/待办|清单|todo/i.test(prompt)
+            ? 'todo'
+            : /计算器/.test(prompt)
+              ? 'calc'
+              : 'other')
     const filter =
       !!old?.filter || (kind === 'todo' && /仅看未完成|只看未完成/.test(prompt))
     const recorded = replay && recording?.[replay]
@@ -76,9 +81,12 @@ export function createBuildService(
       )
         throw new ProjectConflict('这组实测只记录了首轮 A 的后续修改')
     }
-    if (project.offline && (old ? old.filter || !filter : kind === 'other'))
+    if (
+      project.offline &&
+      (old ? kind !== 'todo' || old.filter || !filter : kind === 'other')
+    )
       throw new ProjectConflict(
-        '离线示例仅支持新建待办、计算器，或给待办增加「仅看未完成」。自由修改需连接模型',
+        '离线示例仅支持新建待办、计算器、2048，或给待办增加「仅看未完成」。自由修改需连接模型',
       )
     if (!project.offline && !engine && !recorded)
       throw new ProjectConflict('请在右上角配置模型，或选择离线示例')

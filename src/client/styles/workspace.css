@@ -19,6 +19,7 @@ aside,
 }
 .canvas .bar {
   padding: 9px;
+  flex-wrap: wrap;
   border-bottom: 1px solid #eee;
 }
 .preview,
@@ -147,4 +148,22 @@ summary:focus-visible {
 }
 button:disabled {
   cursor: not-allowed;
+}
+.source-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #edeef8;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.source-bar select {
+  flex: 1;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid #dddfea;
+  border-radius: 7px;
+}
+.lane-head {
+  flex-wrap: wrap;
 }

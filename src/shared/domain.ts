@@ -5,10 +5,12 @@ export type Check = {
   actual: string
   status: '通过' | '失败' | '未验证'
 }
+export type SourceFiles = Record<string, string>
 export type Run = {
   id: string
   base: string
   html: string
+  files?: SourceFiles
   prompt: string
   kind: string
   filter: boolean
@@ -61,6 +63,7 @@ export function checklist(r: Run) {
     if (r.filter) names.push('仅看未完成')
     names.push('两条事项独立勾选', '新增、勾选、删除', '刷新恢复')
   } else if (r.kind === 'calc') names.push('加法')
+  else if (r.kind === '2048') names.push('向下移动保持原列')
   if (r.manual) names.push('人工验收')
   return names
 }

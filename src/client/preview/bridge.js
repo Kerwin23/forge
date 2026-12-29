@@ -80,6 +80,23 @@ function boot(seed, probe, token) {
     await wait()
     const result = { loaded: !!document.body.innerText.trim() && !error }
     try {
+      if (probe.kind === '2048' && probe.reopen) {
+        const cells = [...document.querySelectorAll('.board [data-cell]')]
+        const position = () =>
+          cells.findIndex((cell) => cell.textContent === '16')
+        if (cells.length !== 16 || !cells.every(visible) || position() !== 4)
+          throw Error()
+        document.body.dispatchEvent(
+          new KeyboardEvent('keydown', {
+            key: 'ArrowDown',
+            code: 'ArrowDown',
+            bubbles: true,
+            cancelable: true,
+          }),
+        )
+        await wait()
+        result.correct = position() === 12 && cells[4].textContent !== '16'
+      }
       if (probe.kind === 'calc') {
         const display = () => {
           const d = $('#display')
@@ -118,8 +135,14 @@ function boot(seed, probe, token) {
               $('#task').readOnly
             )
               throw Error()
-            $('#task').value = text
+            // Bypass React's instance setter so controlled inputs see a change.
+            const setter = Object.getOwnPropertyDescriptor(
+              HTMLInputElement.prototype,
+              'value',
+            ).set
+            setter.call($('#task'), text)
             $('#task').dispatchEvent(new Event('input', { bubbles: true }))
+            await wait()
             if (!visible($('#add')) || $('#add').disabled) throw Error()
             $('#add').click()
             await wait()

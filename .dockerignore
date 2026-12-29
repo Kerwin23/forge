@@ -7,6 +7,8 @@
 !src/**/*.tsx
 !src/**/*.css
 !src/client/preview/bridge.js
+!src/server/templates/*.js
+!src/server/templates/*.jsx
 **/tests/**
 **/__tests__/**
 **/*.test.*

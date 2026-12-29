@@ -16,6 +16,8 @@
 !/src/**/*.tsx
 !/src/**/*.css
 !/src/client/preview/bridge.js
+!/src/server/templates/*.js
+!/src/server/templates/*.jsx
 
 # Local material stays private even inside the source tree.
 docs/

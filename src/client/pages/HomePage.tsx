@@ -2,11 +2,12 @@ import {
   ArrowUpRight,
   Box,
   Calculator,
+  Grid2X2,
   CheckSquare,
   Columns2,
 } from 'lucide-react'
 import type { Workbench } from '../hooks/useWorkbench.ts'
-import { todo, calc } from '../draft.ts'
+import { todo, calc, game } from '../draft.ts'
 import { Composer } from '../components/Composer.tsx'
 
 export function HomePage({ workbench }: { workbench: Workbench }) {
@@ -53,6 +54,16 @@ export function HomePage({ workbench }: { workbench: Workbench }) {
         >
           <Calculator />
           计算器示例
+        </button>
+        <button
+          disabled={!!busy}
+          onClick={() => {
+            setExampleMode(true)
+            updateDraft({ goal: game })
+          }}
+        >
+          <Grid2X2 />
+          2048 示例
         </button>
         {online && offline && (
           <button disabled={!!busy} onClick={() => setExampleMode(false)}>

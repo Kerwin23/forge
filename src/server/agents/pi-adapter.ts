@@ -111,15 +111,15 @@ export function adapter(
               ? 'HTTP ' + httpStatus
               : '生成未完成',
           )
-        const html = m.content
+        const output = m.content
           .filter((x) => x.type === 'text')
           .map((x) => x.text)
           .join('')
           .trim()
-          .replace(/^\x60{3}html\s*|\x60{3}$/gi, '')
+          .replace(/^\x60{3}(?:json|html)\s*|\x60{3}$/gi, '')
           .trim()
-        if (html.includes(apiKey)) throw Error('生成内容异常')
-        return html
+        if (output.includes(apiKey)) throw Error('生成内容异常')
+        return output
       } finally {
         signal.removeEventListener('abort', cancel)
       }

@@ -1,0 +1,60 @@
+.game {
+  width: min(100%, 400px);
+  margin-inline: auto;
+  font: 16px system-ui;
+  text-align: center;
+}
+.game button {
+  font: inherit;
+  border: none;
+  background: var(--accent, #5b4bd1);
+  color: white;
+  padding: 9px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.game .scores,
+.game .arrows {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.game .scores {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.game .scores b {
+  display: block;
+  font-size: 19px;
+}
+.game .arrows button {
+  flex: 1;
+  font-size: 22px;
+}
+.game .board {
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(4, 1fr);
+  aspect-ratio: 1;
+  padding: 2%;
+  gap: 2%;
+  border-radius: 18px;
+  background: #80819d35;
+  touch-action: none;
+  user-select: none;
+}
+.game .tile {
+  display: grid;
+  place-items: center;
+  border-radius: 14%;
+  background: hsl(calc(174 + var(--level) * 17) 67% 82%);
+  color: #202341;
+  font-size: clamp(14px, calc(9vw - var(--level) * 1.4px), 28px);
+  font-weight: 800;
+}
+.game .tile[data-value='0'] {
+  background: #80819d28;
+}
+.game p {
+  font-size: 14px;
+}

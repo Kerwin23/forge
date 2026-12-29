@@ -3,6 +3,7 @@ import type { BuildRequest } from '../shared/protocol.ts'
 
 export const todo =
   '做一个中文待办清单，支持新增、勾选、删除，显示剩余数量，刷新后保留。'
+export const game = '做一个 2048 数字合并游戏，支持方向键和滑动，显示得分和最佳记录。'
 export const calc = '做一个支持加减乘除的简约计算器，除零提示错误。'
 export const change = '只增加「仅看未完成」开关，保留原有事项、勾选状态和布局。'
 
@@ -42,7 +43,7 @@ export function buildRequest(
       : goal
   const fixedExample = project
     ? goal === change
-    : goal === todo || goal === calc
+    : goal === todo || goal === calc || goal === game
   const manual =
     replay || plan || !offline || !fixedExample
       ? prompt

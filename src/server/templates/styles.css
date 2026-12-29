@@ -1,0 +1,137 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f5f6fa;
+  color: #25273a;
+  font: 16px system-ui;
+  margin: 0;
+  padding: 10vh 4%;
+}
+main {
+  max-width: 480px;
+  background: white;
+  margin: auto;
+  border-radius: 24px;
+  padding: 7%;
+  box-shadow: 0 15px 50px #30307010;
+}
+small {
+  letter-spacing: 3px;
+  color: #7061dc;
+  font-weight: 700;
+}
+h1 {
+  margin: 10px 0 24px;
+}
+button,
+input {
+  font: inherit;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #f1f2f8;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+form,
+.row,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#task,
+.label {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.row {
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+}
+.del {
+  background: none;
+  color: #888;
+}
+input {
+  accent-color: #6754da;
+}
+input:checked + span {
+  text-decoration: line-through;
+  color: #999;
+}
+footer {
+  justify-content: space-between;
+  margin-top: 24px;
+  font-size: 14px;
+  color: #666;
+}
+#add,
+button:last-child.equal {
+  color: white;
+  background: #6754da;
+}
+#keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+#display {
+  text-align: right;
+  font-size: 36px;
+  overflow: auto;
+  margin: 20px 0;
+}
+main {
+  padding: clamp(18px, 5%, 34px);
+  max-width: 450px;
+}
+input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  cursor: pointer;
+}
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  font-size: 14px;
+  margin-top: 18px;
+  color: inherit;
+}
+footer {
+  flex-wrap: wrap;
+}
+#task {
+  width: 100px;
+}
+.empty {
+  text-align: center;
+  font-size: 14px;
+  color: #83859a;
+  padding: 32px 0;
+  border-bottom: 1px solid #80808026;
+}
+.row {
+  padding: 12px 0;
+  border-color: #80808036;
+}
+button.del {
+  font-size: 13px;
+}
+.del:hover {
+  color: #d65f60;
+}

@@ -1,3 +1,4 @@
+import { strToU8, zipSync } from 'fflate'
 import { useState } from 'react'
 import {
   Code2,
@@ -14,18 +15,85 @@ import {
   direction,
   pending,
   type Run,
+  type SourceFiles,
 } from '../../shared/domain.ts'
 import { Preview } from '../preview/Preview.tsx'
 import { Result, total } from './RunStatus.tsx'
 import type { WorkspaceProps } from '../hooks/useWorkbench.ts'
 
-function download(r: Run) {
+function projectZip(files: SourceFiles) {
+  const entries = Object.entries(files).map(([path, code]) => [
+    path,
+    strToU8(code),
+  ])
+  const bytes = zipSync(Object.fromEntries(entries))
+  return new Blob([new Uint8Array(bytes)], { type: 'application/zip' })
+}
+
+function download(r: Run, files?: SourceFiles) {
   const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([r.html], { type: 'text/html' }))
+  const blob = files
+    ? projectZip(files)
+    : new Blob([r.html], { type: 'text/html' })
+  a.href = URL.createObjectURL(blob)
   a.download =
-    'forge-' + (r.lane ? r.lane + '-' : '') + r.id.slice(0, 6) + '.html'
+    'forge-' +
+    (r.lane ? r.lane + '-' : '') +
+    r.id.slice(0, 6) +
+    (files ? '.zip' : '.html')
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+}
+
+function Downloads({ run }: { run: Run }) {
+  const files = run.files
+  return (
+    <>
+      {files && (
+        <button
+          aria-label="下载 React 工程 ZIP"
+          onClick={() => download(run, files)}
+        >
+          <Download />
+          工程 ZIP
+        </button>
+      )}
+      <button
+        title={
+          run.lane
+            ? '下载方案 ' + run.lane + ' 的 HTML'
+            : '下载 HTML，不含预览数据'
+        }
+        onClick={() => download(run)}
+      >
+        {files ? 'HTML' : <Download />}
+      </button>
+    </>
+  )
+}
+
+function Source({ run }: { run: Run }) {
+  const [path, setPath] = useState('src/App.jsx')
+  const files = run.files
+  if (!files) return <pre>{run.html}</pre>
+  return (
+    <>
+      <div className="source-bar">
+        <select
+          aria-label="源码文件"
+          value={path}
+          onChange={(e) => setPath(e.target.value)}
+        >
+          {Object.keys(files)
+            .sort()
+            .map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+        </select>
+      </div>
+      <pre>{files[path]}</pre>
+    </>
+  )
 }
 
 export function Canvas({
@@ -88,14 +156,7 @@ export function Canvas({
             <button title="重载" onClick={() => reload(revision + 1)}>
               <RefreshCw />
             </button>
-            {!race && (
-              <button
-                title="下载 HTML，不含预览数据"
-                onClick={() => download(group[0])}
-              >
-                <Download />
-              </button>
-            )}
+            {!race && group[0].html && <Downloads run={group[0]} />}
           </>
         )}
       </div>
@@ -110,14 +171,7 @@ export function Canvas({
                   <b className="lane">{r.lane}</b>
                   <strong>{direction(r.lane!, !!r.base)}</strong>
                   <span className="grow" />
-                  {r.html && (
-                    <button
-                      title={'下载方案 ' + r.lane + ' 的 HTML'}
-                      onClick={() => download(r)}
-                    >
-                      <Download />
-                    </button>
-                  )}
+                  {r.html && <Downloads run={r} />}
                   <button
                     title={focus ? '并排对比' : '放大方案 ' + r.lane}
                     onClick={() => expand(focus ? '' : r.id)}
@@ -137,13 +191,13 @@ export function Canvas({
                       warn={warn}
                     />
                   </div>
-                  {code && <pre>{r.html}</pre>}
+                  {code && <Source run={r} />}
                 </>
               ) : (
                 <div className="empty">
                   <TriangleAlert />
                   {r.state}
-                  <small>未生成可用的 HTML</small>
+                  <small>未生成可用的应用</small>
                 </div>
               )}
               {race && (

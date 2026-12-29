@@ -227,6 +227,24 @@ export async function verify(
         ' / 删除后 ' +
         describe(deleted?.before),
     )
+  } else if (r.kind === '2048') {
+    const board = Array(16).fill(0)
+    board[4] = 16 // Distinct from the random 2 or 4 spawned after a move.
+    const fixture = {
+      ...data,
+      'forge.merge.v1': JSON.stringify({ board, score: 0, best: 0 }),
+    }
+    const down = await observe(r, fixture, sample, signal, true)
+    check(
+      '向下移动保持原列',
+      '第 2 行第 1 列的 16 按 ↓ 后移到第 4 行第 1 列',
+      down.correct,
+      down.correct === undefined
+        ? '无法验证固定棋盘'
+        : down.correct
+          ? '同列到底'
+          : '落点错误',
+    )
   } else if (r.kind === 'calc')
     check(
       '加法',
